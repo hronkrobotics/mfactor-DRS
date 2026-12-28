@@ -1,0 +1,68 @@
+part,made,material,grams,file,size_mm,note
+Main wing centre,print,PET-CF,1170,Main_wing_centre.stl,243.7x55.4x552.0,16.3 cm2 on the bed; about 20.7 h at 12 mm3/s
+Flap centre,print,PET-CF,558,Flap_centre.stl,99.5x80.1x592.0,7.2 cm2 on the bed; about 9.9 h at 12 mm3/s
+Front spar 1 in x 0.125 in wall,buy,6061-T6,898,,,
+Rear spar 5/8 in x 0.065 in wall,buy,6061-T6,299,,,
+Flap spar 1/2 in x 0.065 in wall,buy,6061-T6,231,,,
+Main wing outer L,print,PET-CF,862,Main_wing_outer_L.stl,243.6x55.4x426.0,16.3 cm2 on the bed; about 15.2 h at 12 mm3/s
+Main wing outer R,print,PET-CF,862,Main_wing_outer_R.stl,243.6x55.4x426.0,16.3 cm2 on the bed; about 15.2 h at 12 mm3/s
+Main wing infill L,print,PET-CF,76,Main_wing_infill_L.stl,243.7x55.4x36.0,16.3 cm2 on the bed; about 1.3 h at 12 mm3/s
+Main wing infill R,print,PET-CF,76,Main_wing_infill_R.stl,243.7x55.4x36.0,16.3 cm2 on the bed; about 1.3 h at 12 mm3/s
+Flap outer L,print,PET-CF,385,Flap_outer_L.stl,99.5x80.0x439.0,7.2 cm2 on the bed; about 6.8 h at 12 mm3/s
+Flap outer R,print,PET-CF,385,Flap_outer_R.stl,99.5x80.0x439.0,7.2 cm2 on the bed; about 6.8 h at 12 mm3/s
+Endplate L,print,PET-CF,483,Endplate_L.stl,388.0x219.4x6.0,616.3 cm2 on the bed; about 8.5 h at 12 mm3/s
+Endplate R,print,PET-CF,483,Endplate_R.stl,388.0x219.4x6.0,616.3 cm2 on the bed; about 8.5 h at 12 mm3/s
+Neck plate inner L,plate,6061-T6,780,Neck_plate_inner_L_6mm.dxf,446.2x314.7x6.0,13 holes
+Neck plate inner R,plate,6061-T6,780,,,
+Neck plate outer L,plate,6061-T6,780,,,
+Neck plate outer R,plate,6061-T6,780,,,
+Neck fairing outer half L,print,PET-CF,264,Neck_fairing_outer_half_L.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
+Neck fairing outer half R,print,PET-CF,264,Neck_fairing_outer_half_R.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
+Neck fairing inner half L,print,PET-CF,264,Neck_fairing_inner_half_L.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
+Neck fairing inner half R,print,PET-CF,264,Neck_fairing_inner_half_R.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
+Lid angle outer L,buy,6061-T6,176,,,
+Lid angle outer R,buy,6061-T6,176,,,
+Lid angle inner L,buy,6061-T6,176,,,
+Lid angle inner R,buy,6061-T6,176,,,
+Lid pad L,print,PET-CF,351,Lid_pad_L.stl,201.7x138.0x13.6,268.3 cm2 on the bed; about 6.2 h at 12 mm3/s
+Lid pad R,print,PET-CF,351,Lid_pad_R.stl,201.7x138.0x13.6,268.3 cm2 on the bed; about 6.2 h at 12 mm3/s
+Flap rib L,plate,6061-T6,60,Flap_rib_L_8mm.dxf,99.5x87.4x8.0,3 holes
+Flap rib R,plate,6061-T6,60,,,
+Flap end rib L,plate,6061-T6,18,Flap_end_rib_L_4mm.dxf,88.6x85.2x4.0,2 holes
+Flap end rib R,plate,6061-T6,18,,,
+C-crank L,plate,7075-T6,28,C_crank_L_8mm.dxf,62.8x41.8x8.0,3 holes
+C-crank R,plate,7075-T6,28,,,
+Link A L,plate,7075-T6,10,Link_A_L_4mm.dxf,53.8x34.6x4.0,2 holes
+Link A R,plate,7075-T6,10,,,
+Link B L,plate,7075-T6,10,,,
+Link B R,plate,7075-T6,10,,,
+SMC CHMC20-25 cylinder L,buy,SMC,282,,,
+SMC CHMC20-25 cylinder R,buy,SMC,282,,,
+Cylinder rod L,buy,steel,42,,,
+Cylinder rod R,buy,steel,42,,,
+Fork head M8 (8x16) L,buy,steel,40,,,
+Fork head M8 (8x16) R,buy,steel,40,,,
+Torsion spring 1 L,buy,steel,17,,,
+Torsion spring 1 R,buy,steel,17,,,
+Torsion spring 2 L,buy,steel,17,,,
+Torsion spring 2 R,buy,steel,17,,,
+Crank pivot bolt 10 mm L,buy,steel,35,,,
+Crank pivot bolt 10 mm R,buy,steel,35,,,
+Flap pivot bolt 10 mm L,buy,steel,35,,,
+Flap pivot bolt 10 mm R,buy,steel,35,,,
+Cylinder pin 10 mm L,buy,steel,35,,,
+Cylinder pin 10 mm R,buy,steel,35,,,
+Crank-link bolt 8 mm L,buy,steel,9,,,
+Crank-link bolt 8 mm R,buy,steel,9,,,
+Link-flap bolt 8 mm L,buy,steel,9,,,
+Link-flap bolt 8 mm R,buy,steel,9,,,
+Closed stop with eccentric bush L,buy,steel,43,,,
+Closed stop with eccentric bush R,buy,steel,43,,,
+Neck spacer 1 L,buy,6061-T6,11,,,
+Neck spacer 1 R,buy,6061-T6,11,,,
+Neck spacer 2 L,buy,6061-T6,11,,,
+Neck spacer 2 R,buy,6061-T6,11,,,
+Neck spacer 3 L,buy,6061-T6,11,,,
+Neck spacer 3 R,buy,6061-T6,11,,,
+Outboard flap pivot 10 mm L,buy,steel,11,,,
+Outboard flap pivot 10 mm R,buy,steel,11,,,

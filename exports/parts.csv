@@ -16,16 +16,16 @@ Neck plate inner L,plate,6061-T6,780,Neck_plate_inner_L_6mm.dxf,446.2x314.7x6.0,
 Neck plate inner R,plate,6061-T6,780,,,
 Neck plate outer L,plate,6061-T6,780,,,
 Neck plate outer R,plate,6061-T6,780,,,
-Neck fairing outer half L,print,PET-CF,264,Neck_fairing_outer_half_L.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
-Neck fairing outer half R,print,PET-CF,264,Neck_fairing_outer_half_R.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
-Neck fairing inner half L,print,PET-CF,264,Neck_fairing_inner_half_L.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
-Neck fairing inner half R,print,PET-CF,264,Neck_fairing_inner_half_R.stl,428.9x315.2x24.0,109.0 cm2 on the bed; about 4.7 h at 12 mm3/s
+Neck fairing outer half L,print,PET-CF,225,Neck_fairing_outer_half_L.stl,428.9x315.0x24.0,92.2 cm2 on the bed; about 4.0 h at 12 mm3/s
+Neck fairing outer half R,print,PET-CF,225,Neck_fairing_outer_half_R.stl,428.9x315.0x24.0,92.2 cm2 on the bed; about 4.0 h at 12 mm3/s
+Neck fairing inner half L,print,PET-CF,225,Neck_fairing_inner_half_L.stl,428.9x315.0x24.0,92.2 cm2 on the bed; about 4.0 h at 12 mm3/s
+Neck fairing inner half R,print,PET-CF,225,Neck_fairing_inner_half_R.stl,428.9x315.0x24.0,92.2 cm2 on the bed; about 4.0 h at 12 mm3/s
 Lid angle outer L,buy,6061-T6,176,,,
 Lid angle outer R,buy,6061-T6,176,,,
 Lid angle inner L,buy,6061-T6,176,,,
 Lid angle inner R,buy,6061-T6,176,,,
-Lid pad L,print,PET-CF,351,Lid_pad_L.stl,201.7x138.0x13.6,268.3 cm2 on the bed; about 6.2 h at 12 mm3/s
-Lid pad R,print,PET-CF,351,Lid_pad_R.stl,201.7x138.0x13.6,268.3 cm2 on the bed; about 6.2 h at 12 mm3/s
+Lid pad L,print,PET-CF,349,Lid_pad_L.stl,201.7x138.0x13.6,267.1 cm2 on the bed; about 6.2 h at 12 mm3/s
+Lid pad R,print,PET-CF,349,Lid_pad_R.stl,201.7x138.0x13.6,267.1 cm2 on the bed; about 6.2 h at 12 mm3/s
 Flap rib L,plate,6061-T6,60,Flap_rib_L_8mm.dxf,99.5x87.4x8.0,3 holes
 Flap rib R,plate,6061-T6,60,,,
 Flap end rib L,plate,6061-T6,18,Flap_end_rib_L_4mm.dxf,88.6x85.2x4.0,2 holes
@@ -36,16 +36,34 @@ Link A L,plate,7075-T6,10,Link_A_L_4mm.dxf,53.8x34.6x4.0,2 holes
 Link A R,plate,7075-T6,10,,,
 Link B L,plate,7075-T6,10,,,
 Link B R,plate,7075-T6,10,,,
-SMC CHMC20-25 cylinder L,buy,SMC,282,,,
-SMC CHMC20-25 cylinder R,buy,SMC,282,,,
-Cylinder rod L,buy,steel,42,,,
-Cylinder rod R,buy,steel,42,,,
-Fork head M8 (8x16) L,buy,steel,40,,,
-Fork head M8 (8x16) R,buy,steel,40,,,
+SMC CHMC20-25 cylinder L,buy,SMC,198,,,
+SMC CHMC20-25 cylinder R,buy,SMC,198,,,
+Cylinder rod and lock nut L,buy,SMC,12,,,
+Cylinder rod and lock nut R,buy,SMC,12,,,
+Fork head DIN 71752 8x16 M8 L,buy,steel,41,,,
+Fork head DIN 71752 8x16 M8 R,buy,steel,41,,,
 Torsion spring 1 L,buy,steel,17,,,
 Torsion spring 1 R,buy,steel,17,,,
 Torsion spring 2 L,buy,steel,17,,,
 Torsion spring 2 R,buy,steel,17,,,
+"Elbow, cap end, opens L",buy,steel,72,,,
+"Elbow, cap end, opens R",buy,steel,72,,,
+"Hose -4, cap end, opens L",buy,hose,42,,,
+"Hose -4, cap end, opens R",buy,hose,42,,,
+"Elbow, rod end, closes L",buy,steel,72,,,
+"Elbow, rod end, closes R",buy,steel,72,,,
+"Hose -4, rod end, closes L",buy,hose,55,,,
+"Hose -4, rod end, closes R",buy,hose,55,,,
+Clevis spacer inner L,buy,steel,9,,,
+Clevis spacer inner R,buy,steel,9,,,
+Clevis spacer outer L,buy,steel,9,,,
+Clevis spacer outer R,buy,steel,9,,,
+Foot cross bolt M8 1 L,buy,steel,39,,,
+Foot cross bolt M8 1 R,buy,steel,39,,,
+Foot cross bolt M8 2 L,buy,steel,39,,,
+Foot cross bolt M8 2 R,buy,steel,39,,,
+Foot cross bolt M8 3 L,buy,steel,39,,,
+Foot cross bolt M8 3 R,buy,steel,39,,,
 Crank pivot bolt 10 mm L,buy,steel,35,,,
 Crank pivot bolt 10 mm R,buy,steel,35,,,
 Flap pivot bolt 10 mm L,buy,steel,35,,,

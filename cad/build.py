@@ -60,7 +60,7 @@ def main():
     t0 = time.time(); [(OUT / d).mkdir(parents=True, exist_ok=True) for d in ("stl", "dxf", "step")]
     closed = parts(FLAP_CLOSED); rows, problems, mass = [], [], {}
     for q in closed:
-        g = q.shape.volume / 1000 * RHO[q.material]; mass[q.kind, q.material] = mass.get((q.kind, q.material), 0) + g; bad = []
+        g = q.shape.volume / 1000 * (q.density or RHO[q.material]); mass[q.kind, q.material] = mass.get((q.kind, q.material), 0) + g; bad = []
         row = OrderedDict(part=q.name, made=q.kind, material=q.material, grams=round(g), file="", size_mm="", note="")
         if q.kind == "print":
             row["file"], sz, foot, bad = stl(q); row["size_mm"] = "x".join(map(str, sz)); row["note"] = f"{foot} cm2 on the bed; about {q.shape.volume / 12 / 3600:.1f} h at 12 mm3/s"

@@ -19,7 +19,7 @@ CYL = {
     "CHMC25-50": dict(bore=25, rod=12, stroke=50, od=32, z=142, thread=22, fork=40, cx=16, cd=10),
 }
 PUMP_MPA = 2.0                          # 290 psi, just under the 300-325 psi the pump is sold at
-FORK_IN = 13.0                          # rod thread screwed into the fork head
+FORK_IN = 10.5                          # rod thread screwed into the fork: SMC gives 15.5 mm of usable thread, less the 5 mm lock nut
 
 # ---- loads -------------------------------------------------------------------------------------------------
 V_KMH = 230.0                           # about the car's top speed

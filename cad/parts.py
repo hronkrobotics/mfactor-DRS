@@ -13,6 +13,7 @@ from build123d import (Axis, Box, Compound, Cylinder, Edge, Face, Location, Plan
 from params import *
 from airfoil import section, camber_line
 from mechanism import C_, G, P, pose, theta_at
+from hydraulics import SLOT, SLOT_S
 
 H = Path(__file__).parent
 # ---- plate stack across one swan neck, measured from its centre plane (y = 300) ---------------------------------
@@ -187,7 +188,7 @@ FRONT = [(3862, foot_z(3862) + 8), (3866, 1012), (3876, 1072), (3893, 1130), (39
 _d = pose(FLAP_CLOSED)["B"] - np.array(G["O"]); _d = _d / np.hypot(*_d)
 _k = 4.0 / G["r1"]                                                         # taper of the arm edge, 13 -> 9 mm
 STOP = np.array(G["O"]) + 14 * _d + ((7.0 + 13.0 - 14 * _k) / np.sqrt(1 - _k**2) + 0.05) * np.array([_d[1], -_d[0]])      # 7 mm bush touching it
-SPACERS = [np.array(q, float) for q in ((3916, 1090), (3948, 1186), (4085, 1246))]
+SPACERS = [np.array(q, float) for q in ((3897, 1075), (3950, 1133), (4125, 1262))]      # clear of the hoses and the front elbow
 SPRING_PIN = P + 21 * np.array([np.cos(np.radians(152)), np.sin(np.radians(152))])
 
 
@@ -229,7 +230,7 @@ def neck_plate(y0):
 
 def fairing(y0):
     """Rounded nose strip that closes the front and top of the neck from the lid to the tail; two halves split on the centre plane."""
-    path = Edge.make_spline([v3(p, y0) for p in FRONT]); w, t, n = NECK_OUT, 13.0, 5.0
+    path = Edge.make_spline([v3(p, y0) for p in FRONT]); w, t, n = NECK_OUT, 13.0, 3.0
     pl = Plane(origin=path @ 0, x_dir=(0, 1, 0), z_dir=path % 0)
     out = pl.y_dir if (pl.y_dir.X > 0) else -pl.y_dir                   # towards the front of the car
     g = GAP / 2 - .3
@@ -241,6 +242,8 @@ def fairing(y0):
     a, b = 3800, 3900
     k = k - poly([(a, foot_z(a) - 80), (b, foot_z(b) - 80), (b, foot_z(b)), (a, foot_z(a))], y0 - 40, y0 + 40)      # sits on the pad
     k = k - poly([(4286, 1330), (4400, 1330), (4400, 1200), (4270, 1200), (4270, 1281)], y0 - 40, y0 + 40)           # raked tail, clear of the flap ear
+    e = np.array([(-(path @ u).X, (path @ u).Z) for u in np.linspace(0, 1, 400)]); e = e[(e[:, 1] > 1100) & (e[:, 1] < 1238)]
+    k = k - poly(np.vstack([e, e[::-1][[0, -1]] + [14, -14]]), y0 - 1, y0 + GAP / 2)                        # no lip where the hoses turn down
     return max(k.solids(), key=lambda q: q.volume)
 
 
@@ -257,19 +260,6 @@ def link(p, y0, side):
     k = hull_plate([(p["C"], 9), (p["D"], 9)], *y)
     for q in (p["C"], p["D"]): k = k - rod(q, 4.05, y[0] - 1, y[1] + 1)
     return k.solids()[0]
-
-
-def cylinder_parts(p, y0):
-    """SMC CHMC20-25 from its catalogue dimensions, plus an 8x16 fork head (DIN 71752)."""
-    A, B = v3(p["A"], y0), v3(p["B"], y0); e = (B - A).normalized(); L = (B - A).length
-    c = lambda a, b, r: Solid.make_cylinder(r, b - a, Plane(origin=A + e * a, z_dir=e))
-    S = 81 + C_["stroke"]; ax = lambda a, w, h, l: Box(l, w, h).locate(Location(Plane(origin=A + e * a, x_dir=e, z_dir=e.cross(Vector(0, 1, 0)))))
-    body = c(14, 14 + S, C_["od"] / 2) + c(14 + S, 14 + S + 16, 11.0) + (ax(7, 16, 20, 14) + rod(p["A"], 10, y0 - 8, y0 + 8)) - rod(p["A"], 5.05, y0 - 9, y0 + 9)
-    body = body - c(14 + S - 30, 14 + S + 20, 5.1)                      # bore for the rod
-    ram = c(14 + S - 25, L - C_["fork"] + FORK_IN, 5.0)
-    f = c(L - 32, L - 12, 7.0) + hull_plate([(p["B"], 8), (p["B"] - 14 * np.array([-e.X, e.Z]), 8)], y0 - 8, y0 + 8)
-    f = f - hull_plate([(p["B"], 9), (p["B"] - 9 * np.array([-e.X, e.Z]), 9)], y0 - 4.15, y0 + 4.15) - rod(p["B"], 4.0, y0 - 9, y0 + 9)
-    return body, ram, f
 
 
 def flap_rib(y0):
@@ -318,7 +308,9 @@ def pad(y0):
     k = k.fillet(14, [q for q in k.edges() if abs((q @ 0).Z - (q @ 1).Z) > 25 and abs((q @ 0).Y - (q @ 1).Y) < .1 and abs((q @ 0).X - (q @ 1).X) < .1]) - lid_solid(y0)
     for s in FOOT_BOLTS:
         for sd in (-1, 1): k = k - Solid.make_cylinder(4.3, 80, Plane(origin=Vector(-s, y0 + sd * (NECK_OUT + 24), foot_z(s) - 60)))
-    k = k - Solid.make_cylinder(10, 80, Plane(origin=Vector(-3990, y0, foot_z(3990) - 60)))      # two hydraulic lines
+    w, l = SLOT; h = (w - l) / 2; z = foot_z(SLOT_S) - 60                                                   # slot for the two hoses: one goes in after the other, fittings on
+    for d in (-h, h): k = k - Solid.make_cylinder(l / 2, 80, Plane(origin=Vector(-SLOT_S, y0 + d, z)))
+    k = k - Solid.make_box(l, 2 * h, 80, Plane(origin=Vector(-SLOT_S - l / 2, y0 - h, z)))
     return max(k.solids(), key=lambda q: q.volume)
 
 

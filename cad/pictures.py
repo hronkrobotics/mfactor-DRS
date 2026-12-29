@@ -5,7 +5,7 @@ from view import poly as pv_, tess, render
 
 DOCS = H.parent / "docs"; DOCS.mkdir(exist_ok=True); C = H / "cache"
 TOP = theta_at(pin_to_pin(C_) + C_["stroke"])
-HIDE = ("Neck plate outer L", "Neck fairing outer half L", "Lid angle outer L", "Main wing outer L", "Main wing infill L", "Flap outer L", "Endplate L", "Flap end rib L", "Outboard flap pivot 10 mm L", "Front spar 1 in x 0.125 in wall", "Rear spar 5/8 in x 0.065 in wall", "Flap spar 1/2 in x 0.065 in wall", "Torsion spring 1 L")
+HIDE = ("Neck plate outer L", "Neck fairing outer half L", "Lid angle outer L", "Main wing outer L", "Main wing infill L", "Flap outer L", "Endplate L", "Flap end rib L", "Outboard flap pivot 10 mm L", "Front spar 1 in x 0.125 in wall", "Rear spar 5/8 in x 0.065 in wall", "Flap spar 1/2 in x 0.065 in wall", "Torsion spring 1 L", "Foot cross bolt M8 1 L", "Foot cross bolt M8 2 L", "Foot cross bolt M8 3 L", "Clevis spacer outer L")
 
 
 def context():
@@ -20,6 +20,7 @@ name, th = sys.argv[1], {"closed": FLAP_CLOSED, "open": TOP}[sys.argv[1]]
 ps = parts(th); it = [(pv_(*tess(q.shape, .06, .12)), q.color, 1.0) for q in ps]
 near = [m for m, q in zip(it, ps) if q.name not in HIDE and (q.name.endswith(" L") or "centre" in q.name)]
 render(near, DOCS / f"side_{name}.png", (0, 1, 0), focus=(-4100, 300, 1130), extent=390)
+render(near, DOCS / f"hydraulics_{name}.png", (-.45, 1, .5), focus=(-4040, 300, 1175), extent=300)
 render(it, DOCS / f"wing_{name}.png", (-1, .8, .55), focus=(-4090, 0, 1130), extent=950)
 if (C / "car.npz").exists():
     ctx = context()
